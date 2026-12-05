@@ -1031,7 +1031,8 @@ body.has-update:not(.sheet-open) .toast { bottom: calc(var(--tabs-h) + var(--saf
 .today-card .link-btn { margin: 6px 0 0; display: inline-flex; align-items: center; gap: 4px; }
 .today-card .link-btn .ic { width: 14px; height: 14px; }
 .tarot-sheet p { font-size: 15px; line-height: 1.6; margin: 0 0 8px; }
-.tarot-big { width: 62%; max-width: 230px; margin: 0 auto 10px; border-radius: 12px; box-shadow: 0 16px 30px -16px rgba(42, 32, 25, .7); }
+.tarot-frame { width: 64%; max-width: 240px; margin: 4px auto 12px; padding: 5px; border-radius: 16px; background: linear-gradient(150deg, #F3E4BC, #C4A062 38%, #EEDDB0 62%, #A9854A); box-shadow: 0 16px 30px -16px rgba(42, 32, 25, .7); }
+.tarot-frame img { width: 100%; height: auto; border-radius: 11px; }
 .tarot-sheet .tc-adv { background: var(--plum-bg); border-radius: 12px; padding: 10px 12px; }
 .center { text-align: center; }
 

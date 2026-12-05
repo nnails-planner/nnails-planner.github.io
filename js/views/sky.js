@@ -190,16 +190,14 @@ function tarotSheet(date) {
   const c = cardById(state.tarot[date]);
   if (!c) return;
   const dir = dirOf(date);
-  const n = A.mainLunarDay(date).n;
   openSheet({
     title: c.name,
     body: `<div class="tarot-sheet">
-      <img src="img/tarot/${c.id}.webp" alt="${esc(c.name)}" class="tarot-big" width="300" height="519">
+      <div class="tarot-frame"><img src="img/tarot/${c.id}.webp" alt="${esc(c.name)}" width="300" height="519"></div>
       <p class="tc-keys center">${esc(c.keys)}</p>
       <h4>Значение</h4><p>${esc(c.mean)}</p>
       <h4>Съветът за ${date === D.today() ? 'днес' : D.fmtShort(date)}</h4>
       <p class="tc-adv">${esc(c.adv[dir])}</p>
-      <p class="muted small">${ORD(n)} лунен ден е ден за „${DIRS[dir].label.toLowerCase()}“ — ${DIRS[dir].text} Затова съветът на картата е в същата посока.</p>
     </div>`,
   });
 }
