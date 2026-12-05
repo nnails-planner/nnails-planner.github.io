@@ -154,6 +154,7 @@ p { margin: 0; }
 .btn.danger { background: var(--rose); color: #fff; }
 .danger-text { color: var(--rose) !important; }
 .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-row > .btn:only-child { grid-column: 1 / -1; }
 .btn-row.three { grid-template-columns: repeat(3, 1fr); }
 .btn-row.three .btn { flex-direction: column; gap: 4px; min-height: 66px; border-radius: 18px; padding: 8px 4px; font-size: 13px; }
 .btn-row.three .btn .ic { width: 22px; height: 22px; }
@@ -237,7 +238,6 @@ p { margin: 0; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-.lg-ev { width: 6px !important; height: 6px !important; background: var(--gold); }
 .lg-period { background: var(--blush-bg); border: 1px solid var(--blush); }
 .lg-pred { background: var(--blush-soft); border: 1.5px dashed var(--blush); }
 .lg-fert { background: var(--leaf-bg); }
@@ -249,27 +249,9 @@ p { margin: 0; }
 .panel-head h3 { font-size: 23px; margin: 2px 0 0; }
 .nameday { font-size: 13.5px; color: var(--gold-ink); display: flex; gap: 6px; align-items: center; }
 .nameday .ic { width: 16px; height: 16px; }
-.evs { display: flex; flex-direction: column; gap: 8px; }
-.ev { display: flex; align-items: center; gap: 10px; }
-.ev-main { flex: 1; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; text-align: left; background: var(--white); border: 1px solid var(--vein-2); border-left: 3px solid var(--c); border-radius: 14px; padding: 10px 12px; min-height: 54px; }
-.ev-time { font: 500 15px/1.15 var(--body); font-variant-numeric: tabular-nums; }
-.ev-time small { display: block; font-size: 12px; color: var(--ink-3); font-weight: 400; }
-.ev-text b { font-weight: 500; display: block; line-height: 1.3; }
-.ev-text small { display: block; color: var(--ink-2); font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ev-cat { font-size: 11px; color: var(--ink-3); }
-.ev-cat img { width: 26px; height: 26px; }
-.ev.done .ev-text b { text-decoration: line-through; color: var(--ink-3); }
 .tick { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1.5px solid var(--vein); display: grid; place-items: center; color: transparent; background: var(--white); transition: all .2s; }
 .tick .ic { width: 16px; height: 16px; }
 .tick.on { background: var(--leaf); border-color: var(--leaf); color: #fff; }
-.fab {
-  position: fixed; z-index: 35; right: max(16px, calc(50% - 280px + 16px)); bottom: calc(var(--tabs-h) + var(--safe-b) + 16px);
-  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--ink); color: var(--gold-hi); box-shadow: 0 14px 30px -12px rgba(42, 32, 25, .8);
-}
-.fab .ic { width: 26px; height: 26px; }
-body:not([data-tab="cal"]) .fab { display: none; }
-body[data-tab="cal"] .view { padding-bottom: calc(var(--tabs-h) + var(--safe-b) + 92px); }
 
 .week { display: flex; flex-direction: column; gap: 10px; }
 .wk-day { background: var(--paper); border: 1px solid var(--vein-2); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
@@ -572,7 +554,6 @@ body.sheet-open .toast { bottom: calc(var(--safe-b) + 24px); }
 .update-bar button:disabled { opacity: .7; }
 body.has-update .view { padding-bottom: calc(var(--tabs-h) + var(--safe-b) + 110px); }
 body.has-update[data-tab="cal"] .view { padding-bottom: calc(var(--tabs-h) + var(--safe-b) + 170px); }
-body.has-update .fab { bottom: calc(var(--tabs-h) + var(--safe-b) + 108px); }
 body.has-update:not(.sheet-open) .toast { bottom: calc(var(--tabs-h) + var(--safe-b) + 100px); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -933,9 +914,6 @@ body.has-update:not(.sheet-open) .toast { bottom: calc(var(--tabs-h) + var(--saf
 .tag-k .ic { width: 13px; height: 13px; }
 
 /* ── повтаряне и покани ── */
-.ev-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; color: var(--gold-ink); margin-top: 1px; }
-.ev-meta span { display: inline-flex; align-items: center; gap: 3px; }
-.ev-meta .ic { width: 13px; height: 13px; }
 .rep select { appearance: none; -webkit-appearance: none; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394857A' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center / 18px; padding-right: 40px; }
 .rep-more { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; background: var(--white); border: 1px solid var(--vein-2); margin-top: 4px; }
 .rep-more[hidden], .rep-days[hidden], .rep-count[hidden], .rep-end input[hidden] { display: none; }
@@ -957,9 +935,141 @@ body.has-update:not(.sheet-open) .toast { bottom: calc(var(--tabs-h) + var(--saf
 .guest-add input { min-width: 0; }
 .link-btn.left { margin: 2px 0 0; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; }
 .link-btn .ic { width: 16px; height: 16px; }
-.ev-saved { display: flex; flex-direction: column; gap: 10px; }
-.ev-saved-card { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, var(--white), var(--gold-soft)); border: 1px solid var(--vein-2); }
-.ev-saved-card b { font: 400 22px/1.2 var(--display); }
-.ev-saved-card span { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
-.ev-saved-card .ic { width: 15px; height: 15px; color: var(--gold-ink); }
 .ev-inv { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--vein-2); }
+
+
+/* ── 1.1: Луна, Слънце, Таро, народен календар, часове ── */
+.day .dots { height: 9px; align-items: center; }
+.mph { width: 9px !important; height: 9px !important; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px var(--ink-3); background: var(--white); }
+.mph.k0 { background: var(--night); box-shadow: none; }
+.mph.k2 { background: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold); }
+.mph.k1 { background: linear-gradient(90deg, var(--night) 50%, var(--gold-hi) 50%); box-shadow: none; }
+.mph.k3 { background: linear-gradient(90deg, var(--gold-hi) 50%, var(--night) 50%); box-shadow: none; }
+.sun-mk { width: 9px !important; height: 9px !important; border-radius: 50%; background: radial-gradient(circle, #F2C14E 45%, rgba(242, 193, 78, .25) 46%); }
+.vdot { width: 6px !important; height: 6px !important; border-radius: 50%; background: var(--gold-ink); display: inline-block; }
+.day.sel .mph { box-shadow: 0 0 0 1px var(--paper); }
+.lg-holi { width: 5px !important; height: 5px !important; background: var(--gold); }
+.lg-off { width: 14px !important; height: 14px !important; border-radius: 4px !important; background: var(--gold-soft); border: 1px solid var(--gold); }
+
+.proto-line { display: block; margin-top: 4px; text-align: left; font-size: 12.5px; color: var(--plum); line-height: 1.35; text-decoration: underline dotted; text-underline-offset: 3px; }
+.panel-head h3 { font-size: 22px; }
+
+/* народният календар */
+.folk { border: 1px solid var(--vein-2); border-radius: 18px; background: linear-gradient(135deg, var(--white), var(--gold-soft)); padding: 0 14px; }
+.folk summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 0; cursor: pointer; }
+.folk summary::-webkit-details-marker { display: none; }
+.folk summary > span:nth-child(2) { flex: 1; }
+.folk summary b { display: block; font: 400 19px/1.2 var(--display); }
+.folk summary > .ic { width: 18px; height: 18px; color: var(--ink-3); transition: transform .2s; }
+.folk[open] summary > .ic { transform: rotate(180deg); }
+.folk-ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--gold-ink); flex: none; border: 1px solid var(--vein); }
+.folk-ic .ic { width: 18px; height: 18px; }
+.folk h4 { margin: 10px 0 4px; font: 500 11px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); }
+.folk p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; }
+.folk > p:last-child { margin-bottom: 14px; }
+
+/* небето */
+.sky-card { border: 1px solid var(--vein-2); border-radius: 18px; padding: 14px; background: var(--white); display: flex; flex-direction: column; gap: 10px; }
+.moon-card { background: linear-gradient(160deg, #F4F0F6, var(--white) 55%); }
+.sun-card { background: linear-gradient(160deg, #FBF1DC, var(--white) 60%); }
+.sky-head { display: flex; gap: 12px; align-items: center; }
+.sky-head h3 { font-size: 21px; margin: 2px 0; }
+.sky-head small { font-size: 13px; line-height: 1.35; display: block; }
+.moon-svg { flex: none; filter: drop-shadow(0 4px 10px rgba(58, 42, 64, .25)); }
+.m-dark { fill: #4A3E55; }
+.m-lit { fill: #F6EBCB; }
+.m-rim { fill: none; stroke: rgba(255, 255, 255, .25); stroke-width: 1; }
+.ld-list { display: flex; flex-direction: column; gap: 6px; }
+.ld-item { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; border-radius: 14px; background: var(--paper); border: 1px solid var(--vein-2); }
+.ld-item.main { border-color: var(--plum); background: var(--plum-bg); }
+.ld-item .ic { width: 16px; height: 16px; color: var(--ink-3); }
+.ld-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--night); color: var(--gold-hi); font: 500 14px/1 var(--body); flex: none; }
+.ld-t { flex: 1; }
+.ld-t b { display: block; font-weight: 500; font-size: 14.5px; }
+.ld-t small { color: var(--ink-2); font-size: 12.5px; }
+.ld-main p, .ld-sheet p { margin: 0 0 6px; font-size: 14.5px; line-height: 1.55; }
+.ld-theme { font: 400 18px/1.3 var(--display) !important; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ld-practice { background: var(--plum-bg); border-radius: 12px; padding: 10px 12px; }
+.ld-practice .ic { width: 15px; height: 15px; color: var(--plum); vertical-align: -2px; }
+.ld-sheet h4, .tarot-sheet h4 { margin: 14px 0 4px; font: 500 11px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); }
+.dir { font: 500 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+.dir-start { background: var(--leaf-bg); color: var(--leaf); }
+.dir-out { background: var(--gold-soft); color: var(--gold-ink); }
+.dir-in { background: var(--plum-bg); color: var(--plum-deep); }
+.dir-clean { background: var(--sea-bg); color: var(--sea); }
+
+.sun-ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 35%, #FBE3A2, #F0B84A); color: #8A5A10; flex: none; }
+.sun-ic .ic { width: 26px; height: 26px; }
+.sun-arc { width: 100%; height: 132px; display: block; border-radius: 10px; }
+.night { fill: #EDE7F1; }
+.sun-path { fill: none; stroke: #D9A441; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.horizon { stroke: var(--vein); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.rs-mk { stroke: var(--gold-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sun-dot { fill: #F2B43C; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sun-dot.down { fill: #9C8FB0; }
+.ax { font: 10px var(--body); fill: var(--ink-3); }
+.sun-row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); }
+.sun-row b { color: var(--ink); font-weight: 500; }
+.season-now { background: var(--gold-soft); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin: 0; }
+
+/* Таро */
+.today-card { display: flex; gap: 14px; align-items: flex-start; background: linear-gradient(150deg, #F3EEF5, var(--paper) 60%); }
+.tarot-back, .tarot-face { flex: none; width: 96px; aspect-ratio: 300 / 519; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 22px -12px rgba(58, 42, 64, .7); }
+.tarot-back { display: grid; place-items: center; background: repeating-linear-gradient(45deg, #4A3E55 0 6px, #554863 6px 12px); border: 3px solid var(--gold-hi); }
+.tarot-back span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-hi); color: var(--night); }
+.tarot-back .ic { width: 24px; height: 24px; }
+.tarot-back { animation: tarot-breathe 2.6s ease-in-out infinite; }
+@keyframes tarot-breathe { 50% { transform: translateY(-3px) rotate(-1deg); } }
+.tarot-face img { width: 100%; height: 100%; object-fit: cover; }
+.tarot-face.flip-in { animation: tarot-flip .6s var(--ease); }
+@keyframes tarot-flip { from { transform: rotateY(90deg); } to { transform: none; } }
+.tc-text { flex: 1; min-width: 0; }
+.tc-text h3 { font-size: 22px; margin: 2px 0 4px; }
+.tc-keys { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; }
+.tc-moon { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin: 0 0 6px; }
+.tc-adv { font-size: 15px; line-height: 1.5; margin: 0; }
+.today-card .link-btn { margin: 6px 0 0; display: inline-flex; align-items: center; gap: 4px; }
+.today-card .link-btn .ic { width: 14px; height: 14px; }
+.tarot-sheet p { font-size: 15px; line-height: 1.6; margin: 0 0 8px; }
+.tarot-big { width: 62%; max-width: 230px; margin: 0 auto 10px; border-radius: 12px; box-shadow: 0 16px 30px -16px rgba(42, 32, 25, .7); }
+.tarot-sheet .tc-adv { background: var(--plum-bg); border-radius: 12px; padding: 10px 12px; }
+.center { text-align: center; }
+
+/* часове */
+.v-card { display: flex; flex-direction: column; gap: 10px; }
+.v-card.v-nn { background: linear-gradient(135deg, var(--white), var(--gold-soft)); }
+.v-head { display: flex; align-items: center; gap: 12px; }
+.v-head > div { flex: 1; }
+.v-head h3 { margin: 0; }
+.v-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--vein); font-size: 20px; flex: none; }
+.v-next { display: flex; gap: 6px; align-items: center; color: var(--leaf); font-size: 14.5px; margin: 0; flex-wrap: wrap; }
+.v-next .ic { width: 16px; height: 16px; }
+.v-card .link-btn.left, .v-card .v-book-nn { margin: 0; }
+.link-btn.left { margin: 0; text-align: left; display: inline-flex; align-items: center; gap: 6px; }
+.link-btn.left .ic { width: 16px; height: 16px; }
+.v-hist summary { cursor: pointer; font-size: 14px; color: var(--ink-2); }
+.v-row { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--vein-2); font-size: 14px; }
+.v-date { color: var(--ink-2); white-space: nowrap; }
+.v-note { min-width: 0; }
+.v-moods { display: flex; gap: 8px; }
+.mood-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: var(--white); border: 1px solid var(--vein); font-size: 26px; cursor: pointer; }
+.mood-btn small { font-size: 12px; color: var(--ink-2); }
+.mood-btn input { position: absolute; opacity: 0; pointer-events: none; }
+.mood-btn:has(input:checked) { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 2px var(--gold-soft); }
+.v-ask { background: linear-gradient(135deg, var(--white), var(--leaf-bg)); }
+.v-add .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.v-name { grid-template-columns: 76px 1fr; }
+.v-ico-f input { text-align: center; font-size: 20px; }
+.v-days { display: flex; flex-direction: column; gap: 8px; }
+.v-day { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--white); border: 1px solid var(--vein-2); border-left: 3px solid var(--gold); }
+.v-day.been { border-left-color: var(--leaf); }
+.v-day > span:nth-child(2) { flex: 1; min-width: 0; }
+.v-day b { display: block; font-weight: 500; }
+.v-day small { display: block; color: var(--ink-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v-day > .ic { width: 16px; height: 16px; color: var(--ink-3); }
+.v-day .v-ico { width: 34px; height: 34px; font-size: 17px; }
+.due-ico { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: var(--paper); border: 1px solid var(--vein); }
+.salon-hero.small { height: 220px; border-radius: 24px; margin: 0; }
+.wk-day header { flex-wrap: wrap; gap: 4px 10px; }
+.wk-sky { display: flex; align-items: center; gap: 8px; color: var(--ink-2); margin-left: auto; }
+.wk-sky small { font-size: 12px; white-space: nowrap; }

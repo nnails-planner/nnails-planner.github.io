@@ -1,6 +1,6 @@
 // Офлайн режим: всичко нужно се пази в телефона след първото отваряне.
 // При всяка промяна на файловете смени VERSION, за да получат клиентките новата версия.
-const VERSION = 'nnp-1.0.8';
+const VERSION = 'nnp-1.1.0';
 const FONTS = 'nnp-fonts';
 const DEV = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 const SHELL = [
@@ -12,7 +12,13 @@ const SHELL = [
   'js/ui.js',
   'js/store.js',
   'js/dates.js',
-  'js/events.js',
+  'js/ics.js',
+  'js/visits.js',
+  'js/astro.js',
+  'js/proto.js',
+  'js/folk.js',
+  'js/lunar-days.js',
+  'js/tarot.js',
   'js/holidays.js',
   'js/fasting.js',
   'js/kitchen-model.js',
@@ -28,6 +34,7 @@ const SHELL = [
   'js/views/settings.js',
   'js/views/dreams.js',
   'js/views/fasts.js',
+  'js/views/sky.js',
   'js/views/kitchen.js',
   'js/views/recipe.js',
   'img/hero.webp',
@@ -51,9 +58,23 @@ const SHELL = [
   'icons/favicon-32.png',
 ];
 
+// 78-те карти Таро — свалят се веднъж, за да работи и без интернет.
+const SUITS = ['wands', 'cups', 'swords', 'pents'];
+const TAROT = [
+  ...Array.from({ length: 22 }, (_, i) => `img/tarot/maj${String(i).padStart(2, '0')}.webp`),
+  ...SUITS.flatMap((s) => Array.from({ length: 14 }, (_, i) => `img/tarot/${s}${String(i + 1).padStart(2, '0')}.webp`)),
+];
+
 self.addEventListener('install', (e) => {
   // cache: 'reload' — винаги от сървъра, а не стар файл от паметта на браузъра
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))));
+  e.waitUntil(
+    caches.open(VERSION).then((c) =>
+      c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' }))).then(() =>
+        // картите не спират инсталирането, ако нещо се обърка — ще се свалят при нужда
+        Promise.all(TAROT.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))
+      )
+    )
+  );
 });
 
 self.addEventListener('activate', (e) => {
