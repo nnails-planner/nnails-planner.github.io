@@ -107,7 +107,7 @@ function settingsCard(m) {
   const s = state.cycle.settings;
   return `<section class="card">
     <h3>Обичайно при мен</h3>
-    <p class="muted small">Докато отбележиш поне два цикъла, прогнозата се смята с тези числа. После планерът се учи от твоите дати.</p>
+    <p class="muted small">Докато отбележиш поне два цикъла, прогнозата се смята с тези числа. После приложението се учи от твоите дати.</p>
     <div class="stepper"><span>Дължина на цикъла</span><button class="icon-btn" data-act="cy-set" data-k="cycleLen" data-n="-1" aria-label="По-малко">−</button><b>${s.cycleLen} дни</b><button class="icon-btn" data-act="cy-set" data-k="cycleLen" data-n="1" aria-label="Повече">+</button></div>
     <div class="stepper"><span>Менструация</span><button class="icon-btn" data-act="cy-set" data-k="periodLen" data-n="-1" aria-label="По-малко">−</button><b>${s.periodLen} дни</b><button class="icon-btn" data-act="cy-set" data-k="periodLen" data-n="1" aria-label="Повече">+</button></div>
   </section>`;

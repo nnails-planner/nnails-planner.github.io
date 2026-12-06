@@ -1,4 +1,4 @@
-/* N NAILS Planner — визията на салона: варосана мазилка, дъб, огледално злато, нежен акварел. */
+/* My Place — визията: варосана мазилка, дъб, огледално злато, нежен акварел. */
 :root {
   color-scheme: light;
   --plaster: #F2ECE3;
@@ -68,6 +68,25 @@ p { margin: 0; }
 .muted { color: var(--ink-2); }
 .small { font-size: 13.5px; }
 .center { text-align: center; }
+
+/* страницата „Таро“ */
+.tp-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0 2px; }
+.tarot-back.tp-big, .tarot-face.tp-big { width: 62%; max-width: 250px; border-radius: 14px; }
+.tarot-back.tp-big { border-width: 4px; margin: 6px 0 4px; }
+.tarot-back.tp-big span { width: 66px; height: 66px; }
+.tarot-back.tp-big .ic { width: 34px; height: 34px; }
+.tarot-face.tp-big { aspect-ratio: auto; box-shadow: 0 18px 34px -16px rgba(42, 32, 25, .7); margin-top: 4px; }
+.tarot-face.tp-big img { height: auto; display: block; }
+.tp-hint { text-align: center; color: var(--ink-2); font-size: 15px; line-height: 1.5; margin: 6px 0 0; }
+.tp-name { font-size: 32px; line-height: 1.1; text-align: center; margin: 10px 0 0; }
+.tp-stage .tc-keys { margin: 0; }
+.tp-moon { justify-content: center; margin: 2px 0 0; }
+.tp-text h4:first-child { margin-top: 0; }
+.tp-past { display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+.tp-past::-webkit-scrollbar { display: none; }
+.tp-thumb { flex: none; width: 68px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.tp-thumb img { width: 100%; height: auto; border-radius: 7px; box-shadow: 0 8px 16px -10px rgba(42, 32, 25, .7); }
+.tp-thumb small { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .foil { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ── рамка ── */
@@ -99,11 +118,9 @@ p { margin: 0; }
 }
 .tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 4px; color: var(--ink-3); font: 500 10.5px/1.2 var(--body); letter-spacing: .02em; position: relative; }
 .tabs button .ic { width: 24px; height: 24px; }
-.tabs .tab-logo img { width: 24px; height: 24px; filter: grayscale(1) opacity(.55); transition: filter .2s; }
 .tabs button[aria-current="page"] { color: var(--ink); }
 .tabs button[aria-current="page"] .ic { color: var(--gold-ink); }
 .tabs button[aria-current="page"]::after { content: ""; position: absolute; top: -6px; width: 22px; height: 2px; border-radius: 2px; background: var(--foil); }
-.tabs .tab-logo[aria-current="page"] img { filter: none; }
 
 /* ── карти и основни елементи ── */
 .card { background: var(--paper); border: 1px solid var(--vein-2); border-radius: var(--r); padding: 18px; box-shadow: var(--shadow); }
@@ -117,7 +134,6 @@ p { margin: 0; }
 .row-between { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .empty { color: var(--ink-2); text-align: center; padding: 18px 12px; font-size: 15px; }
 .disclaimer { font-size: 12.5px; color: var(--ink-3); text-align: center; padding: 4px 12px; line-height: 1.5; }
-.signature { text-align: center; font: italic 300 20px/1.4 var(--display); color: var(--gold-ink); padding: 8px 0 4px; }
 
 .banner { margin: 0 -16px -6px; position: relative; }
 .banner img {
@@ -196,12 +212,11 @@ p { margin: 0; }
 .mini-gold .ic { background: var(--gold-soft); color: var(--gold-ink); }
 .mini-leaf .ic { background: var(--leaf-bg); color: var(--leaf); }
 
-.hint, .due { display: flex; gap: 14px; align-items: flex-start; background: linear-gradient(135deg, var(--white), var(--gold-soft)); }
+.hint { display: flex; gap: 14px; align-items: flex-start; background: linear-gradient(135deg, var(--white), var(--gold-soft)); }
 .hint-ic { width: 42px; height: 42px; flex: none; border-radius: 12px; background: var(--paper); display: grid; place-items: center; color: var(--gold-ink); border: 1px solid var(--vein); }
-.hint b, .due b { font-weight: 500; }
-.hint p, .due p { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+.hint b { font-weight: 500; }
+.hint p { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
 .hint-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.due-logo { width: 46px; height: 46px; flex: none; }
 
 .month { padding: 14px 12px 14px; }
 .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
@@ -423,26 +438,8 @@ p { margin: 0; }
 .add-item { display: flex; flex-direction: column; gap: 8px; }
 .add-item input { min-height: 46px; border-radius: 12px; border: 1px solid var(--vein); background: var(--white); padding: 0 12px; font-size: 16px; width: 100%; min-width: 0; }
 
-/* ── N NAILS ── */
-.salon-hero { position: relative; margin: 0 -16px; height: 330px; overflow: hidden; border-radius: 0 0 28px 28px; }
-.salon-hero > img { width: 100%; height: 100%; object-fit: cover; object-position: center 4%; }
-.salon-hero h1 { font-size: 30px; line-height: 1.1; }
-.salon-hero figcaption { position: absolute; inset: auto 0 0 0; padding: 60px 16px 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(to top, rgba(251, 248, 243, .96) 30%, rgba(251, 248, 243, 0)); }
-.hero-logo { width: 74px; height: 74px; filter: drop-shadow(0 6px 14px rgba(135, 103, 47, .35)); }
-.next-appt { display: flex; flex-direction: column; gap: 6px; }
-.next-appt h2 { font-size: 25px; }
-.next-appt .btn-row, .next-appt .btn-col { margin-top: 8px; }
-.due-now { display: flex; gap: 8px; align-items: center; color: var(--gold-ink); font-weight: 500; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .row2.end { align-items: end; margin-top: 4px; }
-.socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.soc { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--vein); text-decoration: none; font-size: 13.5px; }
-.soc .ic { width: 18px; height: 18px; color: var(--gold-ink); }
-.project p { color: var(--ink-2); font-size: 15px; }
-.project-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-.project-head h3 { margin: 0; font-size: 23px; }
-.project-logo { width: 54px; height: 54px; object-fit: contain; }
-.project-logo.nanokti { width: 50px; height: 56px; }
 
 /* ── формуляри ── */
 .form { display: flex; flex-direction: column; gap: 14px; }
@@ -515,7 +512,7 @@ p { margin: 0; }
 .welcome .sheet { background: var(--white); }
 .welcome-hero { width: 100%; max-height: 46dvh; object-fit: cover; object-position: center 40%;-webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
 .welcome-text { padding: 0 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-top: -40px; position: relative; }
-.welcome-logo { width: 64px; height: 64px; }
+.welcome-logo { width: 64px; height: 64px; border-radius: 22%; box-shadow: 0 6px 14px -6px rgba(42, 32, 25, .5); }
 .welcome-text h1 { font-size: 42px; line-height: 1.1; font-weight: 300; padding: 2px 0; }
 .welcome-text p { color: var(--ink-2); max-width: 400px; }
 .welcome-text p.small { display: flex; gap: 6px; align-items: flex-start; text-align: left; font-size: 13px; }
@@ -561,8 +558,8 @@ body.has-update:not(.sheet-open) .toast { bottom: calc(var(--tabs-h) + var(--saf
 }
 @media (min-width: 600px) {
   .view { padding-left: 20px; padding-right: 20px; }
-  .banner, .salon-hero, .minis { margin-left: -20px; margin-right: -20px; }
-  .minis { padding-left: 20px; padding-right: 20px; }
+  .banner, .minis, .tp-past { margin-left: -20px; margin-right: -20px; }
+  .minis, .tp-past { padding-left: 20px; padding-right: 20px; }
   .mini { width: 46%; }
 }
 
@@ -946,7 +943,6 @@ body.has-update:not(.sheet-open) .toast { bottom: calc(var(--tabs-h) + var(--saf
 .mph.k1 { background: linear-gradient(90deg, var(--night) 50%, var(--gold-hi) 50%); box-shadow: none; }
 .mph.k3 { background: linear-gradient(90deg, var(--gold-hi) 50%, var(--night) 50%); box-shadow: none; }
 .sun-mk { width: 9px !important; height: 9px !important; border-radius: 50%; background: radial-gradient(circle, #F2C14E 45%, rgba(242, 193, 78, .25) 46%); }
-.vdot { width: 6px !important; height: 6px !important; border-radius: 50%; background: var(--gold-ink); display: inline-block; }
 .day.sel .mph { box-shadow: 0 0 0 1px var(--paper); }
 .lg-holi { width: 5px !important; height: 5px !important; background: var(--gold); }
 .lg-off { width: 14px !important; height: 14px !important; border-radius: 4px !important; background: var(--gold-soft); border: 1px solid var(--gold); }
@@ -991,7 +987,7 @@ body.has-update:not(.sheet-open) .toast { bottom: calc(var(--tabs-h) + var(--saf
 .ld-theme { font: 400 18px/1.3 var(--display) !important; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ld-practice { background: var(--plum-bg); border-radius: 12px; padding: 10px 12px; }
 .ld-practice .ic { width: 15px; height: 15px; color: var(--plum); vertical-align: -2px; }
-.ld-sheet h4, .tarot-sheet h4 { margin: 14px 0 4px; font: 500 11px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); }
+.ld-sheet h4, .tarot-sheet h4, .tp-text h4 { margin: 14px 0 4px; font: 500 11px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); }
 .dir { font: 500 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
 .dir-start { background: var(--leaf-bg); color: var(--leaf); }
 .dir-out { background: var(--gold-soft); color: var(--gold-ink); }
@@ -1030,47 +1026,41 @@ body.has-update:not(.sheet-open) .toast { bottom: calc(var(--tabs-h) + var(--saf
 .tc-adv { font-size: 15px; line-height: 1.5; margin: 0; }
 .today-card .link-btn { margin: 6px 0 0; display: inline-flex; align-items: center; gap: 4px; }
 .today-card .link-btn .ic { width: 14px; height: 14px; }
-.tarot-sheet p { font-size: 15px; line-height: 1.6; margin: 0 0 8px; }
-.tarot-frame { width: 64%; max-width: 240px; margin: 4px auto 12px; padding: 5px; border-radius: 16px; background: linear-gradient(150deg, #F3E4BC, #C4A062 38%, #EEDDB0 62%, #A9854A); box-shadow: 0 16px 30px -16px rgba(42, 32, 25, .7); }
-.tarot-frame img { width: 100%; height: auto; border-radius: 11px; }
-.tarot-sheet .tc-adv { background: var(--plum-bg); border-radius: 12px; padding: 10px 12px; }
+.tarot-sheet p, .tp-text p { font-size: 15px; line-height: 1.6; margin: 0 0 8px; }
+.tarot-frame { width: 64%; max-width: 240px; margin: 4px auto 12px; }
+.tarot-frame img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 16px 30px -16px rgba(42, 32, 25, .7); }
+.tarot-sheet .tc-adv, .tp-text .tc-adv { background: var(--plum-bg); border-radius: 12px; padding: 10px 12px; }
 .center { text-align: center; }
 
-/* часове */
-.v-card { display: flex; flex-direction: column; gap: 10px; }
-.v-card.v-nn { background: linear-gradient(135deg, var(--white), var(--gold-soft)); }
-.v-head { display: flex; align-items: center; gap: 12px; }
-.v-head > div { flex: 1; }
-.v-head h3 { margin: 0; }
+/* страницата „Таро“ */
+.tp-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0 2px; }
+.tarot-back.tp-big, .tarot-face.tp-big { width: 62%; max-width: 250px; border-radius: 14px; }
+.tarot-back.tp-big { border-width: 4px; margin: 6px 0 4px; }
+.tarot-back.tp-big span { width: 66px; height: 66px; }
+.tarot-back.tp-big .ic { width: 34px; height: 34px; }
+.tarot-face.tp-big { aspect-ratio: auto; box-shadow: 0 18px 34px -16px rgba(42, 32, 25, .7); margin-top: 4px; }
+.tarot-face.tp-big img { height: auto; display: block; }
+.tp-hint { text-align: center; color: var(--ink-2); font-size: 15px; line-height: 1.5; margin: 6px 0 0; }
+.tp-name { font-size: 32px; line-height: 1.1; text-align: center; margin: 10px 0 0; }
+.tp-stage .tc-keys { margin: 0; }
+.tp-moon { justify-content: center; margin: 2px 0 0; }
+.tp-text h4:first-child { margin-top: 0; }
+.tp-past { display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+.tp-past::-webkit-scrollbar { display: none; }
+.tp-thumb { flex: none; width: 68px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.tp-thumb img { width: 100%; height: auto; border-radius: 7px; box-shadow: 0 8px 16px -10px rgba(42, 32, 25, .7); }
+.tp-thumb small { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+
+/* редове в деня (Таро от минал ден) */
 .v-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--vein); font-size: 20px; flex: none; }
-.v-next { display: flex; gap: 6px; align-items: center; color: var(--leaf); font-size: 14.5px; margin: 0; flex-wrap: wrap; }
-.v-next .ic { width: 16px; height: 16px; }
-.v-card .link-btn.left, .v-card .v-book-nn { margin: 0; }
 .link-btn.left { margin: 0; text-align: left; display: inline-flex; align-items: center; gap: 6px; }
 .link-btn.left .ic { width: 16px; height: 16px; }
-.v-hist summary { cursor: pointer; font-size: 14px; color: var(--ink-2); }
-.v-row { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--vein-2); font-size: 14px; }
-.v-date { color: var(--ink-2); white-space: nowrap; }
-.v-note { min-width: 0; }
-.v-moods { display: flex; gap: 8px; }
-.mood-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: var(--white); border: 1px solid var(--vein); font-size: 26px; cursor: pointer; }
-.mood-btn small { font-size: 12px; color: var(--ink-2); }
-.mood-btn input { position: absolute; opacity: 0; pointer-events: none; }
-.mood-btn:has(input:checked) { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 2px var(--gold-soft); }
-.v-ask { background: linear-gradient(135deg, var(--white), var(--leaf-bg)); }
-.v-add .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.v-name { grid-template-columns: 76px 1fr; }
-.v-ico-f input { text-align: center; font-size: 20px; }
-.v-days { display: flex; flex-direction: column; gap: 8px; }
 .v-day { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--white); border: 1px solid var(--vein-2); border-left: 3px solid var(--gold); }
-.v-day.been { border-left-color: var(--leaf); }
 .v-day > span:nth-child(2) { flex: 1; min-width: 0; }
 .v-day b { display: block; font-weight: 500; }
 .v-day small { display: block; color: var(--ink-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .v-day > .ic { width: 16px; height: 16px; color: var(--ink-3); }
 .v-day .v-ico { width: 34px; height: 34px; font-size: 17px; }
-.due-ico { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: var(--paper); border: 1px solid var(--vein); }
-.salon-hero.small { height: 220px; border-radius: 24px; margin: 0; }
 .wk-day header { flex-wrap: wrap; gap: 4px 10px; }
 .wk-sky { display: flex; align-items: center; gap: 8px; color: var(--ink-2); margin-left: auto; }
 .wk-sky small { font-size: 12px; white-space: nowrap; }

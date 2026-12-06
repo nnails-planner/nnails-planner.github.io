@@ -1,4 +1,4 @@
-// Постите в планера: карта „Трапеза днес“, бележки в мрежата и обяснения.
+// Постите в приложението: карта „Трапеза днес“, бележки в мрежата и обяснения.
 import * as D from '../dates.js';
 import { fastDay, fastOn, fastStarting, LEVELS, FOODS, yearOverview } from '../fasting.js';
 import { state, esc, openSheet, refreshSheet, registerActions } from '../ui.js';

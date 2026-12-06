@@ -1,5 +1,5 @@
 // Календарът: Луна и лунни дни, Слънце, пости, празници и имени дни, прабългарски календар,
-// Таро карта всяка сутрин и записаните часове. Месец и седмица.
+// Таро карта всяка сутрин. Месец и седмица.
 import * as D from '../dates.js';
 import { dayMarks } from '../holidays.js';
 import * as Fasts from './fasts.js';
@@ -7,13 +7,10 @@ import * as Kitchen from './kitchen.js';
 import * as Sky from './sky.js';
 import * as A from '../astro.js';
 import * as P from '../proto.js';
-import * as V from '../visits.js';
 import { folkFor, FOLK_PARTS } from '../folk.js';
 import { cycleModel, dayStatus } from '../cycle-model.js';
 import { state, ui, esc, commit, registerActions, saveUi, isStandalone, openSheet } from '../ui.js';
 import { icon } from '../icons.js';
-import { SALON } from '../config.js';
-import { visitsMini } from './salon.js';
 import { goalProgress } from './goals.js';
 
 const on = (k) => state.prefs[k] !== false;
@@ -52,8 +49,6 @@ function summary() {
   } else {
     out.push(`<button class="mini mini-rose" data-act="go" data-tab="cycle">${icon('drop')}<span><b>Следи цикъла си</b><small>Отбележи първия ден</small></span></button>`);
   }
-  const vm = visitsMini();
-  out.push(`<button class="mini mini-gold" data-act="go" data-tab="salon">${icon('sparkle')}<span><b>${esc(vm.main)}</b><small>${esc(vm.sub)}</small></span></button>`);
   const q = D.quarterOf(t);
   const g = goalProgress(D.yearOf(t), q);
   out.push(`<button class="mini mini-leaf" data-act="go" data-tab="goals">${icon('goal')}<span><b>${g.main ? `Q${q}: ${g.pct}%` : `Цел за Q${q}`}</b><small>${g.main ? esc(g.main) : 'Напиши я'}</small></span></button>`);
@@ -66,24 +61,9 @@ function installHint() {
   if (state.profile.installHintHidden || isStandalone()) return '';
   return `<div class="hint card">
     <div class="hint-ic">${icon('addsq')}</div>
-    <div><b>Сложи планера на началния екран</b><p>Така се отваря като приложение, работи без интернет и записите ти са на сигурно място.</p>
+    <div><b>Сложи My Place на началния екран</b><p>Така се отваря като приложение, работи без интернет и записите ти са на сигурно място.</p>
     <div class="hint-actions"><button class="btn small primary" data-act="install-open">Покажи ми как</button><button class="btn small ghost" data-act="install-hide">По-късно</button></div></div>
   </div>`;
-}
-
-// „Време е за …“ — за всяко място без записан час
-function dueBanners() {
-  return V.dueList(state.visits)
-    .slice(0, 2)
-    .map(
-      ({ p, s }) => `<div class="due card">
-    ${p.nn ? '<img src="img/nnails-logo.webp" alt="" class="due-logo">' : `<span class="due-ico">${p.ico}</span>`}
-    <div><b>Време е за ${esc(p.name.toLowerCase())}</b><p>Последно беше ${D.relDays(D.diffDays(D.today(), s.last))} — ${D.fmtShort(s.last)}.</p>
-    <div class="hint-actions">${p.nn ? `<a class="btn small gold" href="${SALON.bookingUrl || 'tel:' + SALON.phone}" ${SALON.bookingUrl ? 'target="_blank" rel="noopener"' : ''}>${icon('phone')} Запиши час</a>` : `<button class="btn small gold" data-act="v-book" data-id="${p.id}">${icon('cal')} Записах си час</button>`}
-    <button class="btn small ghost" data-act="v-due-hide" data-id="${p.id}" data-due="${s.due}">Скрий</button></div></div>
-  </div>`
-    )
-    .join('');
 }
 
 // ── клетка от мрежата ──
@@ -99,7 +79,6 @@ function cell(date, monthKey, m, opts = {}) {
   if (!opts.noEvents) {
     if (on('moon')) dots += Sky.gridMoon(date);
     if (on('sun')) dots += Sky.gridSun(date);
-    if (V.bookedOn(state.visits, date).length) dots += '<i class="vdot"></i>';
   }
   const fast = opts.noEvents ? '' : Fasts.gridMark(date);
   const kmark = opts.noEvents ? '' : Kitchen.gridMark(date);
@@ -146,28 +125,12 @@ function folkHtml(date) {
     .join('');
 }
 
-function visitsHtml(date) {
-  const v = state.visits;
-  const rows = [
-    ...V.bookedOn(v, date).map((b) => {
-      const p = V.placeById(v, b.placeId);
-      return p ? `<button class="v-day" data-act="v-book-edit" data-id="${b.id}"><span class="v-ico">${p.ico}</span><span><b>${esc(p.name)}${b.time ? ` · ${b.time}` : ''}</b><small>${esc([p.who, b.note].filter(Boolean).join(' · ') || 'записан час')}</small></span>${icon('right')}</button>` : '';
-    }),
-    ...V.loggedOn(v, date).map((x) => {
-      const p = V.placeById(v, x.placeId);
-      return p ? `<button class="v-day been" data-act="v-log-edit" data-id="${x.id}"><span class="v-ico">${p.ico}</span><span><b>${esc(p.name)} ${V.moodIcon(x.mood)}</b><small>${x.note ? esc(x.note) : 'бях'}</small></span>${icon('right')}</button>` : '';
-    }),
-  ].filter(Boolean);
-  return rows.length ? `<div class="v-days">${rows.join('')}</div>` : '';
-}
-
 function dayPanel(date) {
   const t = D.today();
   return `<section class="card day-panel">
     <header class="panel-head"><div><p class="caps">${D.cap(D.relDays(D.diffDays(t, date)))}</p><h3>${D.fmtLong(date)} ${D.yearOf(date)}</h3>
       ${on('proto') ? `<button class="proto-line" data-act="proto-open" data-date="${date}">${esc(P.protoLine(date))}</button>` : ''}</div></header>
     ${dayLine(date)}
-    ${visitsHtml(date)}
     ${folkHtml(date)}
     ${date !== t && state.tarot[date] && on('tarot') ? pastCard(date) : ''}
     ${on('moon') ? Sky.moonCard(date) : ''}
@@ -201,7 +164,6 @@ function weekView() {
           <header><button class="wk-date" data-act="pick-day-month" data-date="${d}"><b>${D.dayNum(d)}</b><span>${D.WD[D.wdIndex(d)]}</span></button>
           <span class="wk-sky">${on('moon') ? `${Sky.moonSvg(mo.illum, mo.waxing, 22)}<small>${P.ORD(ld.n)} лунен ден</small>` : ''}${on('sun') ? `<small>☀ ${A.hm(s.rise)}–${A.hm(s.set)}</small>` : ''}</span></header>
           ${dayLine(d, { week: true })}
-          ${visitsHtml(d)}
         </section>`;
       })
       .join('')}</div>`;
@@ -218,7 +180,6 @@ export function render() {
     </header>
     ${summary()}
     ${installHint()}
-    ${dueBanners()}
     ${on('tarot') ? Sky.todayCard() : ''}
     <div class="seg" role="tablist">
       <button class="${mode === 'month' ? 'on' : ''}" data-act="cal-mode" data-mode="month">Месец</button>
@@ -231,7 +192,7 @@ export function render() {
           <h2>${D.monthTitle(ui.calMonth)}</h2>
           <button class="icon-btn" data-act="month-shift" data-n="1" aria-label="Следващ месец">${icon('right')}</button></div>
         ${monthGridHtml(ui.calMonth)}
-        <div class="legend">${on('moon') ? '<span><i class="mph k0"></i>новолуние</span><span><i class="mph k2"></i>пълнолуние</span>' : ''}<span><i class="lg-holi"></i>празник</span><span><i class="lg-off"></i>почивен</span><span><i class="vdot"></i>час</span><span><i class="lg-period"></i>цикъл</span>${Fasts.legend(ui.calMonth)}${Kitchen.monthHasKitchen(ui.calMonth) ? '<span><i class="lg-k"></i>готвя</span>' : ''}</div>
+        <div class="legend">${on('moon') ? '<span><i class="mph k0"></i>новолуние</span><span><i class="mph k2"></i>пълнолуние</span>' : ''}<span><i class="lg-holi"></i>празник</span><span><i class="lg-off"></i>почивен</span><span><i class="lg-period"></i>цикъл</span>${Fasts.legend(ui.calMonth)}${Kitchen.monthHasKitchen(ui.calMonth) ? '<span><i class="lg-k"></i>готвя</span>' : ''}</div>
         ${ui.calMonth !== D.monthKey(t) || ui.sel !== t ? `<button class="link-btn" data-act="go-today">Към днес</button>` : ''}
       </section>
       ${dayPanel(ui.sel)}`

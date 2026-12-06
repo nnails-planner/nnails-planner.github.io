@@ -25,10 +25,10 @@ export function openWelcome() {
     body: `<div class="sparkles" aria-hidden="true">${sparkles}</div>
       <img src="img/hero.webp" alt="" class="welcome-hero" width="720" height="894">
       <div class="welcome-text">
-        <img src="img/nnails-logo.webp" alt="N NAILS" class="welcome-logo">
+        <img src="icons/icon-192.png" alt="" class="welcome-logo">
         <h1 class="foil">${festive() ? 'Весела Коледа!' : 'Добре дошла!'}</h1>
-        <p>Това е твоят личен планер — подарък от нас в N NAILS. Тук подреждаш дните си, следиш цикъла си, мечтаеш и стигаш до целите си през цялата година.</p>
-        <p class="small muted">${icon('lock')} Всичко, което записваш, остава само на твоя телефон. Ние не виждаме нищо.</p>
+        <p>Това е твоето място за хубавите неща. Тук следиш Луната и постите, теглиш карта за деня, пазиш рецептите, желанията и мечтаните пътувания и стигаш до целите си през цялата година.</p>
+        <p class="small muted">${icon('lock')} Всичко, което записваш, остава само на твоя телефон. Никой друг не го вижда.</p>
         <form class="form" data-form="welcome" onsubmit="return false">
           <label class="field"><span>Как да те наричаме?</span><input name="name" maxlength="40" autocomplete="given-name" placeholder="Твоето име"></label>
           <button class="btn primary wide" data-act="welcome-done">Да започваме ${icon('sparkle')}</button>
@@ -38,26 +38,26 @@ export function openWelcome() {
 }
 
 function installBody() {
-  if (isStandalone()) return `<p class="lead">${icon('check')} Планерът вече е на началния ти екран. Отваряй го оттам.</p>`;
+  if (isStandalone()) return `<p class="lead">${icon('check')} My Place вече е на началния ти екран. Отваряй го оттам.</p>`;
   if (isIOS()) {
     return `<ol class="steps-list">
-      <li><span>1</span><p>Отвори планера в <b>Safari</b>.</p></li>
+      <li><span>1</span><p>Отвори My Place в <b>Safari</b>.</p></li>
       <li><span>2</span><p>Натисни бутона <b>„Сподели“</b> ${icon('share')} долу на екрана.</p></li>
       <li><span>3</span><p>Избери <b>„Добави към начален екран“</b> ${icon('addsq')}.</p></li>
       <li><span>4</span><p>Натисни <b>„Добави“</b>. Готово — златното N е на екрана ти.</p></li>
     </ol>
-    <p class="note">${icon('sparkle')} Важно: след това отваряй планера само от иконата. Записаното в Safari не се прехвърля в иконата, затова започни да пишеш там.</p>`;
+    <p class="note">${icon('sparkle')} Важно: след това отваряй My Place само от иконата. Записаното в Safari не се прехвърля в иконата, затова започни да пишеш там.</p>`;
   }
-  return `${installEvent ? `<button class="btn primary wide" data-act="install-now">${icon('download')} Инсталирай планера</button>` : ''}
+  return `${installEvent ? `<button class="btn primary wide" data-act="install-now">${icon('download')} Инсталирай My Place</button>` : ''}
     <ol class="steps-list">
-      <li><span>1</span><p>Отвори планера в <b>Chrome</b>.</p></li>
+      <li><span>1</span><p>Отвори My Place в <b>Chrome</b>.</p></li>
       <li><span>2</span><p>Натисни менюто <b>⋮</b> горе вдясно.</p></li>
       <li><span>3</span><p>Избери <b>„Инсталиране на приложението“</b> или <b>„Добавяне към началния екран“</b>.</p></li>
     </ol>`;
 }
 
 export function openInstall() {
-  openSheet({ title: 'Сложи планера на телефона', body: installBody() });
+  openSheet({ title: 'Сложи My Place на телефона', body: installBody() });
 }
 
 function settingsBody() {
@@ -68,17 +68,11 @@ function settingsBody() {
       <div class="seg seg-fasts">${[['day', 'Всеки ден'], ['big', 'Само големите'], ['off', 'Без пости']].map(([v, l]) => `<button type="button" class="${fastMode() === v ? 'on' : ''}" data-act="set-fasts" data-v="${v}">${l}</button>`).join('')}</div>
       <small class="muted">„Всеки ден“ показва какво се яде днес — по календара на Българската православна църква. „Само големите“ показва само четирите големи пости.</small>
     </div>
-    <button class="btn ghost wide" data-act="install-open">${icon('addsq')} Сложи планера на началния екран</button>
+    <button class="btn ghost wide" data-act="install-open">${icon('addsq')} Сложи My Place на началния екран</button>
     <section class="set-block">
       <h3>${icon('moon')} Какво да виждам в деня</h3>
-      ${[['moon', 'Луната и лунните дни'], ['sun', 'Слънцето — изгрев и залез'], ['tarot', 'Таро карта всяка сутрин'], ['proto', 'Прабългарският календар']].map(([k, l]) => `<label class="switch"><input type="checkbox" ${state.prefs[k] !== false ? 'checked' : ''} data-change="set-pref" data-k="${k}"><span></span>${l}</label>`).join('')}
+      ${[['moon', 'Луната и лунните дни'], ['sun', 'Слънцето — изгрев и залез'], ['tarot', 'Таро картата и в календара'], ['proto', 'Прабългарският календар']].map(([k, l]) => `<label class="switch"><input type="checkbox" ${state.prefs[k] !== false ? 'checked' : ''} data-change="set-pref" data-k="${k}"><span></span>${l}</label>`).join('')}
       <small class="muted">Изгревът и залезът, изгревът на Луната и лунните дни са сметнати за София.</small>
-    </section>
-    <section class="set-block">
-      <h3>${icon('bell')} Напомнянията в телефона</h3>
-      <p class="muted small">„Напомни ми“ при часовете добавя часа в календара на телефона.</p>
-      <div class="field"><span>Добавяй в</span><div class="seg seg-fasts">${[['ics', 'Календара (файл)'], ['google', 'Google Календар']].map(([v, l]) => `<button type="button" class="${calTarget() === v ? 'on' : ''}" data-act="set-caltarget" data-v="${v}">${l}</button>`).join('')}</div>
-        <small class="muted">„Файл“ е за iPhone и Samsung. „Google Календар“ е за повечето телефони с Android.</small></div>
     </section>
     <section class="set-block">
       <h3>Резервно копие</h3>
@@ -88,14 +82,12 @@ function settingsBody() {
     </section>
     <section class="set-block">
       <h3>${icon('lock')} Поверителност</h3>
-      <p class="muted small">Планерът няма регистрация. Всичко, което записваш — часове, цикъл, цели, рецепти, снимки — стои само в паметта на телефона ти. Нито ние, нито някой друг го вижда.</p>
+      <p class="muted small">My Place няма регистрация. Всичко, което записваш — цикъл, цели, рецепти, снимки — стои само в паметта на телефона ти. Никой друг не го вижда.</p>
     </section>
     <button class="btn ghost danger-text wide" data-act="wipe">${icon('trash')} Изтрий всички записи</button>
-    <p class="muted small center">N NAILS Planner ${APP_VERSION} · Подарък от N NAILS с любов</p>
+    <p class="muted small center">My Place ${APP_VERSION}</p>
   </div>`;
 }
-
-const calTarget = () => state.prefs.calTarget || (isIOS() ? 'ics' : 'google');
 
 export function openSettings() {
   openSheet({ title: 'Настройки', body: settingsBody() });
@@ -106,7 +98,7 @@ async function exportBackup() {
   const photos = await Photos.exportPhotos(ids);
   const data = { app: 'nnails-planner', v: 1, exported: new Date().toISOString(), state, photos };
   const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
-  await deliverFile(blob, `N-Planner-kopie-${D.today()}.json`);
+  await deliverFile(blob, `My-Place-kopie-${D.today()}.json`);
 }
 
 async function importBackup(file) {
@@ -114,9 +106,9 @@ async function importBackup(file) {
   try {
     data = JSON.parse(await file.text());
   } catch {
-    return toast('Този файл не е копие на планера.');
+    return toast('Този файл не е копие на My Place.');
   }
-  if (!data || data.app !== 'nnails-planner' || !data.state) return toast('Този файл не е копие на планера.');
+  if (!data || data.app !== 'nnails-planner' || !data.state) return toast('Този файл не е копие на My Place.');
   confirmSheet({
     title: 'Да възстановя ли копието?',
     text: `Копието е от ${data.exported ? D.fmtFull(data.exported.slice(0, 10)) : 'неизвестна дата'}. Сегашните записи на този телефон ще бъдат заменени с него.`,
@@ -164,11 +156,6 @@ registerActions({
     state.prefs.holidays = el.checked;
     commit();
   },
-  'set-caltarget': (el) => {
-    state.prefs.calTarget = el.dataset.v;
-    el.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === el));
-    commit();
-  },
   'set-pref': (el) => {
     state.prefs[el.dataset.k] = el.checked;
     commit();
@@ -186,7 +173,7 @@ registerActions({
   wipe: () =>
     confirmSheet({
       title: 'Да изтрия ли всичко?',
-      text: 'Всички часове, цикли, цели, рецепти, менюта, книги, пътувания и списъци ще изчезнат от този телефон. Това не може да се върне.',
+      text: 'Всички цикли, цели, рецепти, менюта, книги, пътувания и списъци ще изчезнат от този телефон. Това не може да се върне.',
       ok: 'Изтрий всичко',
       danger: true,
       onOk: async () => {

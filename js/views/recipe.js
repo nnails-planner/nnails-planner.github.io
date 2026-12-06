@@ -233,7 +233,7 @@ function editorForm() {
     ${ta('swaps', 'Възможни замени', (r.swaps || []).join('\n'), 2)}
     ${ta('addons', 'Подходящи добавки', (r.addons || []).join('\n'), 2)}
     ${ta('fast', 'Постен вариант', r.fast, 2)}
-    <div class="field"><span>Съдържа</span><div class="tris">${KM.CONTAINS.map(([k]) => triChips(k, r.contains && r.contains[k])).join('')}</div><small class="muted">„?“ значи, че не е отбелязано. Така планерът няма да приеме ястието за постно, без да е сигурно.</small></div>
+    <div class="field"><span>Съдържа</span><div class="tris">${KM.CONTAINS.map(([k]) => triChips(k, r.contains && r.contains[k])).join('')}</div><small class="muted">„?“ значи, че не е отбелязано. Така приложението няма да приеме ястието за постно, без да е сигурно.</small></div>
     ${ta('storage', 'Съхранение', r.storage, 2)}
     ${ta('reheat', 'Претопляне', r.reheat, 2)}
     ${ta('freeze', 'Замразяване', r.freeze, 2)}
@@ -342,7 +342,7 @@ function bannerFor(r, dup) {
 }
 
 // ── добавяне от текст ──
-export const GEMINI = `Здравей! Ще ти изпратя една или няколко рецепти. Препиши всяка рецепта точно по образеца по-долу, за да я внеса в планера си.
+export const GEMINI = `Здравей! Ще ти изпратя една или няколко рецепти. Препиши всяка рецепта точно по образеца по-долу, за да я внеса в приложението си.
 
 Правила:
 1. Не измисляй нищо. Ако в рецептата липсва количество, време, температура, брой порции, съд или друга подробност, остави полето празно.
@@ -404,7 +404,7 @@ export const GEMINI = `Здравей! Ще ти изпратя една или 
 
 function importBody() {
   return `<div class="form rp-import">
-    <p class="lead">Постави една или няколко рецепти, написани по образеца. Планерът ги разпределя в полетата и ти показва преглед, преди да ги запише.</p>
+    <p class="lead">Постави една или няколко рецепти, написани по образеца. Приложението ги разпределя в полетата и ти показва преглед, преди да ги запише.</p>
     <div class="rp-gem">
       <p><b>Рецепти от Gemini</b><small>Изпрати на Gemini този текст заедно с рецептите. Той ги подрежда по образеца, без да измисля количества.</small></p>
       <div class="btn-row"><button class="btn small ghost" data-act="rp-gemini-copy">${icon('copy')} Копирай</button>${navigator.share ? `<button class="btn small ghost" data-act="rp-gemini-share">${icon('share')} Сподели</button>` : `<button class="btn small ghost" data-act="rp-gemini-show">${icon('text')} Покажи</button>`}</div>

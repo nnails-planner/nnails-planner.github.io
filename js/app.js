@@ -1,14 +1,14 @@
-// N NAILS Planner — стартиране, навигация и офлайн режим.
+// My Place — стартиране, навигация и офлайн режим.
 import { state, ui, saveUi, setRenderer, rerender, getAction, registerActions, closeSheet, toast } from './ui.js';
 import * as Calendar from './views/calendar.js';
 import * as Cycle from './views/cycle.js';
 import * as Goals from './views/goals.js';
 import * as Corner from './views/corner.js';
-import * as Salon from './views/salon.js';
+import * as Cards from './views/cards.js';
 import * as Settings from './views/settings.js';
 import * as Kitchen from './views/kitchen.js';
 
-const VIEWS = { cal: Calendar, cycle: Cycle, goals: Goals, kitchen: Kitchen, corner: Corner, salon: Salon };
+const VIEWS = { cal: Calendar, cycle: Cycle, goals: Goals, kitchen: Kitchen, corner: Corner, tarot: Cards };
 const view = document.getElementById('view');
 let lastTab = null;
 
@@ -99,11 +99,19 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
           bar.id = 'update-bar';
           bar.className = 'update-bar';
           bar.setAttribute('role', 'status');
-          bar.innerHTML = '<span><b>Нова версия на планера</b><small>Натисни „Обнови“, за да я видиш.</small></span><button type="button" data-act="sw-update">Обнови</button>';
+          bar.innerHTML = '<span><b>Нова версия на My Place</b><small>Натисни „Обнови“, за да я видиш.</small></span><button type="button" data-act="sw-update">Обнови</button>';
           document.body.append(bar);
           document.body.classList.add('has-update');
         };
         if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+        // iPhone държи приложението отворено във фона с дни, без да го зарежда наново.
+        // Затова при всяко връщане в приложението (най-много веднъж на минута) питаме за нова версия.
+        let lastCheck = Date.now();
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible' || Date.now() - lastCheck < 60000) return;
+          lastCheck = Date.now();
+          reg.update().catch(() => {});
+        });
         reg.addEventListener('updatefound', () => {
           const w = reg.installing;
           w?.addEventListener('statechange', () => {

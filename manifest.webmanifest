@@ -1,7 +1,7 @@
 {
-  "name": "N NAILS Planner",
-  "short_name": "N Planner",
-  "description": "Твоят личен планер от N NAILS: календар, цикъл, цели, книги, пътувания и подаръци.",
+  "name": "My Place",
+  "short_name": "My Place",
+  "description": "Моето място за хубавите неща: Луната и лунните дни, Таро, пости, цикъл, цели, рецепти, книги, мечтани пътувания и желания.",
   "lang": "bg",
   "id": "./",
   "start_url": "./?source=pwa",

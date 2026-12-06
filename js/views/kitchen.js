@@ -178,7 +178,7 @@ function menuPage() {
     <div class="k-fam card"><span>${icon('users')}<span>${familyLine()}</span></span>
       <div class="btn-row"><button class="btn small ghost" data-act="k-family">${icon('users')} Порции</button><button class="btn small ghost" data-act="k-fastset">${icon('leaf')} Моят пост</button></div></div>
     ${days.map(dayCard).join('')}
-    <p class="disclaimer">Подреждаш менюто сама. Планерът не измисля ястия и не преценява колко дълго се пази храната.</p>`;
+    <p class="disclaimer">Подреждаш менюто сама. Приложението не измисля ястия и не преценява колко дълго се пази храната.</p>`;
 }
 
 // ── покупки ──
@@ -411,7 +411,7 @@ function moveBody() {
     <div class="field"><span>Ден</span><div class="chips">${(left ? [e.date, ...quick] : [e.date, ...quick]).map((d, i) => `<label class="chip"><input type="radio" name="qd" value="${d}" ${i === (left ? 1 : 0) ? 'checked' : ''}><span>${i === 0 ? 'същия ден' : D.WD_SHORT[D.wdIndex(d)] + ' ' + D.dayNum(d)}</span></label>`).join('')}</div>
       <input type="date" name="date" value="" aria-label="Друга дата"><small class="muted">Или избери друга дата.</small></div>
     <div class="field"><span>Хранене</span>${chips('meal', KM.MEALS, left ? (e.meal === 'lunch' ? 'dinner' : 'lunch') : e.meal)}</div>
-    ${left ? `<label class="field"><span>Порции</span><input name="serv" inputmode="decimal" value="${KM.fmtNum(e.servings)}"></label><p class="muted small">Планерът не преценява колко дълго се пази ястието — това решаваш ти.</p>` : ''}
+    ${left ? `<label class="field"><span>Порции</span><input name="serv" inputmode="decimal" value="${KM.fmtNum(e.servings)}"></label><p class="muted small">Приложението не преценява колко дълго се пази ястието — това решаваш ти.</p>` : ''}
     <button class="btn primary wide" data-act="k-move-save">${left ? `${icon('redo')} Добави` : `${icon('move')} Премести`}</button>
   </form>`;
 }
@@ -446,7 +446,7 @@ function fastSetBody() {
   const sw = (k, l) => `<label class="switch"><input type="checkbox" ${s[k] ? 'checked' : ''} data-change="k-fast-set" data-k="${k}"><span></span>${l}</label>`;
   return `<div class="form">
     ${sw('show', 'Показвай поста в менюто')}
-    <p class="muted small">Ястията „само за мен“ се сверяват с постния календар на планера и с отбелязаното в рецептата: месо, риба, яйца, млечни и олио. Ако нещо не е отбелязано, ще видиш „?“ — постно ястие не значи, че става за всеки постен ден.</p>
+    <p class="muted small">Ястията „само за мен“ се сверяват с постния календар в приложението и с отбелязаното в рецептата: месо, риба, яйца, млечни и олио. Ако нещо не е отбелязано, ще видиш „?“ — постно ястие не значи, че става за всеки постен ден.</p>
     <section class="set-block"><h3>${icon('leaf')} Моите облекчения</h3>
       <p class="muted small">Ако по здравословни причини или с благословия постиш по-леко, отбележи го тук. Важи само за проверката в менюто.</p>
       ${sw('oil', 'Олио и вино винаги')}

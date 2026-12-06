@@ -1,6 +1,6 @@
 // Офлайн режим: всичко нужно се пази в телефона след първото отваряне.
-// При всяка промяна на файловете смени VERSION, за да получат клиентките новата версия.
-const VERSION = 'nnp-1.1.1';
+// При всяка промяна на файловете смени VERSION, за да се появи новата версия на телефона.
+const VERSION = 'nnp-1.2.0';
 const FONTS = 'nnp-fonts';
 const DEV = ['localhost', '127.0.0.1'].includes(self.location.hostname);
 const SHELL = [
@@ -12,7 +12,6 @@ const SHELL = [
   'js/ui.js',
   'js/store.js',
   'js/dates.js',
-  'js/ics.js',
   'js/visits.js',
   'js/astro.js',
   'js/proto.js',
@@ -30,11 +29,11 @@ const SHELL = [
   'js/views/cycle.js',
   'js/views/goals.js',
   'js/views/corner.js',
-  'js/views/salon.js',
   'js/views/settings.js',
   'js/views/dreams.js',
   'js/views/fasts.js',
   'js/views/sky.js',
+  'js/views/cards.js',
   'js/views/kitchen.js',
   'js/views/recipe.js',
   'img/hero.webp',
@@ -48,17 +47,15 @@ const SHELL = [
   'img/gifts.webp',
   'img/dreams.svg',
   'img/kitchen.svg',
-  'img/salon.webp',
-  'img/nnails-logo.webp',
-  'img/nanokti-logo.webp',
-  'img/nfunds-logo.webp',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
   'icons/favicon-32.png',
 ];
 
-// 78-те карти Таро — свалят се веднъж, за да работи и без интернет.
+// 78-те карти Таро — свалят се веднъж и стоят в отделна памет, която не се трие при нова версия.
+// Ако картинките на картите някога се сменят, смени и името на тази памет.
+const TAROT_CACHE = 'nnp-tarot-1';
 const SUITS = ['wands', 'cups', 'swords', 'pents'];
 const TAROT = [
   ...Array.from({ length: 22 }, (_, i) => `img/tarot/maj${String(i).padStart(2, '0')}.webp`),
@@ -68,12 +65,24 @@ const TAROT = [
 self.addEventListener('install', (e) => {
   // cache: 'reload' — винаги от сървъра, а не стар файл от паметта на браузъра
   e.waitUntil(
-    caches.open(VERSION).then((c) =>
-      c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' }))).then(() =>
-        // картите не спират инсталирането, ако нещо се обърка — ще се свалят при нужда
-        Promise.all(TAROT.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))
+    caches
+      .open(VERSION)
+      .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => caches.open(TAROT_CACHE))
+      .then((t) =>
+        // Сваля се само липсващата карта. Ако я има от стара версия, се взима оттам.
+        // Картите не спират инсталирането, ако нещо се обърка — ще се свалят при нужда.
+        Promise.all(
+          TAROT.map(async (u) => {
+            try {
+              if (await t.match(u)) return;
+              const old = await caches.match(u, { ignoreSearch: true });
+              if (old) return await t.put(u, old);
+              await t.add(new Request(u, { cache: 'reload' }));
+            } catch (err) {}
+          })
+        )
       )
-    )
   );
 });
 
@@ -81,7 +90,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== FONTS).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== FONTS && k !== TAROT_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

@@ -8,7 +8,7 @@ import { icon } from '../icons.js';
 import { ORD } from '../proto.js';
 
 const PH_NAMES = ['Новолуние', 'Първа четвърт', 'Пълнолуние', 'Последна четвърт'];
-const ldDay = (n) => DAYS[Math.min(30, Math.max(1, n))];
+export const ldDay = (n) => DAYS[Math.min(30, Math.max(1, n))];
 
 // ── рисувана Луна ──
 export function moonSvg(k, waxing, size = 64) {
@@ -221,7 +221,7 @@ registerActions({
   'tarot-draw': () => {
     drawCard(D.today());
     commit();
-    requestAnimationFrame(() => document.querySelector('.today-card .tarot-face')?.classList.add('flip-in'));
+    requestAnimationFrame(() => document.querySelector('#view .tarot-face')?.classList.add('flip-in'));
   },
   'tarot-open': (el) => tarotSheet(el.dataset.date),
   'ld-open': (el) => ldSheet(Number(el.dataset.n)),
